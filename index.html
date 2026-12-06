@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Health Care Under Attack</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Health Care Under Attack</title>
 <meta name="description" content="1,574 attacks on hospitals, clinics, ambulances, health workers and patients in 19 countries and territories, 1 Jan – 2 Dec 2026. Data from the WHO Surveillance System for Attacks on Health Care. Created and visualized by Leticia Johnson.">
 <meta name="author" content="Leticia Johnson">
 <meta property="og:type" content="website">
@@ -13,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leticiainsights.github.io/healthattack/preview.png">
 <meta charset="utf-8">
+</head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -559,7 +559,7 @@ document.getElementById('restart').onclick=()=>{tourT=0;shownCard=-1;hideCard();
 function seekTo(t){tourT=Math.max(0,Math.min(TOTAL-.01,t));mode='tour';tween=null;shownCard=-1;updatePlay()}
 tl.addEventListener('click',e=>{const b=tl.getBoundingClientRect();let t=(e.clientX-b.left)/b.width*TOTAL;const near=STOPS.find(s=>Math.abs(s.a-t)<TOTAL*.012);seekTo(near?near.a:t)});
 tl.addEventListener('keydown',e=>{const nx=STOPS.find(s=>s.a>tourT+.1);if(e.key==='ArrowRight'){e.preventDefault();seekTo(nx?nx.a:TOTAL-.01)}else if(e.key==='ArrowLeft'){e.preventDefault();const pv=[...STOPS].reverse().find(s=>s.a<tourT-.6);seekTo(pv?pv.a:0)}});
-function showAll(){stopTour();ovMode=true;hideCard();syncSel('');glide(camOf('ov'))}
+function showAll(){stopTour();ovMode=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}hideCard();syncSel('');glide(camOf('ov'))}
 document.getElementById('overview').onclick=showAll;
 function glide(target,after){const dist=Math.abs(target.cx-cam.cx)/Math.max(cam.w,target.w);tween={a:{...cam},b:target,s:performance.now(),d:reduce?1:Math.min(2800,1300+dist*700),after}}
 
@@ -592,7 +592,7 @@ function pick(e){const b=cvs.getBoundingClientRect(),vh=cam.w/asp,wx=cam.cx-cam.
 cvs.addEventListener('mousemove',e=>{hover=pick(e);cvs.style.cursor=hover>=0?'pointer':'default'});
 cvs.addEventListener('mouseleave',()=>{hover=-1});
 cvs.addEventListener('click',e=>{const i=pick(e);if(i>=0){stopTour();focusCountry(C[i].iso)}});
-function focusCountry(iso,instant){const c=BY[iso];ovMode=false;selectCountry(iso,false);if(shownCard!==c.idx)hideCard();
+function focusCountry(iso,instant){const c=BY[iso];ovMode=false;try{history.replaceState(null,'',location.pathname+location.search+'#'+iso)}catch(e){}selectCountry(iso,false);if(shownCard!==c.idx)hideCard();
   if(instant){cam=camOf(c.idx);swapCard(c.idx,false)}else glide(camOf(c.idx),()=>swapCard(c.idx,false))}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(!vp.matches(':hover')&&document.activeElement&&!vp.contains(document.activeElement)&&!document.activeElement.classList.contains('chip'))return;
   const i=current?BY[current].idx:0;if(e.key==='ArrowRight'&&C[i+1]){e.preventDefault();stopTour();focusCountry(C[i+1].iso)}if(e.key==='ArrowLeft'&&C[i-1]){e.preventDefault();stopTour();focusCountry(C[i-1].iso)}});
@@ -606,7 +606,7 @@ function selectCountry(iso,scroll){
   if(current!==iso){current=iso;shown=25;filter='';renderRecord()}
   document.querySelectorAll('.bld').forEach(g=>g.classList.toggle('sel',g.dataset.iso===iso));
   document.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.iso===iso;b.classList.toggle('on',on);if(on){const p=b.parentElement;p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}});
-  syncSel(iso);try{history.replaceState(null,'','#'+iso)}catch(e){}
+  syncSel(iso);
 }
 function renderRecord(){
   const c=BY[current], I=c.incidents, first=I[I.length-1].d, lastD=I[0].d;
